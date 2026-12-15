@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dr. Bobby Price · Holistic ReEngineering (design concept)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Design concept for Dr. Bobby J. Price, PharmD. Not live.">
+<meta name="theme-color" content="#10261b">
+<!--
+  DESIGN CONCEPT ONLY. Prepared as a demo for Dr. Bobby Price. Not his live site.
+  Every quoted line marked data-src is his own wording, copied from his live site on 2026-12-14.
+  Lines marked .ph are placeholders waiting for his own words.
+-->
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 800;font-display:swap;src:url(assets/fonts/Fraunces-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:300 800;font-display:swap;src:url(assets/fonts/Fraunces-italic.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/BricolageGrotesque-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/DMMono-normal.woff2) format('woff2')}
+
+:root{
+  --ink:#0b1510; --forest:#10261b; --forest-2:#173426; --moss:#3f6b4b; --sage:#b8c4a4; --sage-2:#dfe5d2;
+  --bone:#f3eddf; --paper:#e9e1cd; --turmeric:#d9a134; --turmeric-2:#f0c565; --clay:#b4532f;
+  --line:rgba(11,21,16,.14); --line-l:rgba(243,237,223,.16);
+  --serif:'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans:'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif;
+  --mono:'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --pad:clamp(20px,5vw,72px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bone)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--bone);overflow-x:hidden;font-optical-sizing:auto}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--turmeric);color:var(--ink)}
+
+/* grain over everything */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:200;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.src{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block;margin-top:14px}
+.wrap{padding-left:var(--pad);padding-right:var(--pad);max-width:1520px;margin:0 auto}
+.serif{font-family:var(--serif)}
+h1,h2,h3{font-family:var(--serif);font-weight:380;letter-spacing:-.025em;line-height:.95;font-variation-settings:'SOFT' 60,'WONK' 0}
+h2{font-size:clamp(44px,7.2vw,118px)}
+h2 em,h1 em{font-style:italic;font-weight:330;font-variation-settings:'SOFT' 100,'WONK' 1}
+.ph{position:relative;padding-left:18px;border-left:2px solid var(--clay);font-style:italic}
+.ph::before{content:"Placeholder \00B7  his own words go here";display:block;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:17px 26px;border-radius:999px;border:1px solid currentColor;transition:background .5s var(--ease),color .5s var(--ease),transform .5s var(--ease);white-space:nowrap}
+.btn .ar{transition:transform .5s var(--ease)}
+.btn:hover .ar{transform:translateX(5px)}
+.btn-solid{background:var(--forest);color:var(--bone);border-color:var(--forest)}
+.btn-solid:hover{background:var(--moss);border-color:var(--moss)}
+.btn-gold{background:var(--turmeric);color:var(--ink);border-color:var(--turmeric)}
+.btn-gold:hover{background:var(--turmeric-2)}
+.btn-ghost:hover{background:currentColor}
+.btn-ghost:hover span{color:var(--bone);mix-blend-mode:difference}
+.tlink{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+
+/* reveal on visibility */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}.js .rv.d4{transition-delay:.32s}
+
+/* ---------- preloader ---------- */
+#pre{position:fixed;inset:0;z-index:300;background:var(--forest);color:var(--bone);display:grid;place-items:center;transition:clip-path 1.1s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+#pre.go{clip-path:inset(0 0 100% 0)}
+#pre .mk{width:120px;height:120px;position:relative}
+#pre .rx{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:64px;animation:rxout .9s .55s var(--ease) forwards}
+#pre svg{position:absolute;inset:0}
+#pre svg path{stroke:var(--turmeric);stroke-width:1.6;fill:none;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.2s .7s var(--ease) forwards}
+#pre .lbl{position:absolute;bottom:38px;left:0;right:0;text-align:center;opacity:.6}
+@keyframes rxout{to{opacity:0;transform:scale(.8);filter:blur(6px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:transform .6s var(--ease)}
+.nav .brand{font-family:var(--serif);font-size:21px;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.nav .brand small{font-family:var(--mono);font-size:10px;letter-spacing:.18em;opacity:.6}
+.nav-pill{display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(243,237,223,.62);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(11,21,16,.08)}
+.nav-pill a{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:9px 14px;border-radius:999px;transition:background .4s}
+.nav-pill a:hover{background:rgba(11,21,16,.07)}
+.nav-pill a.shop{background:var(--forest);color:var(--bone)}
+.nav.dark .nav-pill{background:rgba(16,38,27,.55);border-color:rgba(243,237,223,.12)}
+.nav.dark{color:var(--bone)}
+.nav.dark .nav-pill a:hover{background:rgba(243,237,223,.1)}
+.nav.dark .nav-pill a.shop{background:var(--turmeric);color:var(--ink)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;background:rgba(243,237,223,.78);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(11,21,16,.07)}
+.nav.scrolled::before{opacity:1}
+.nav.dark::before{background:rgba(11,21,16,.62);border-bottom-color:rgba(243,237,223,.08)}
+.nav.hide{transform:translateY(-110%)}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;position:relative}
+.burger i{position:absolute;left:14px;right:14px;height:1.5px;background:currentColor;transition:transform .4s var(--ease)}
+.burger i:nth-child(1){top:19px}.burger i:nth-child(2){top:27px}
+.sheet{position:fixed;inset:0;z-index:99;background:var(--forest);color:var(--bone);padding:110px var(--pad) 40px;display:flex;flex-direction:column;gap:6px;clip-path:circle(0 at calc(100% - 44px) 44px);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+.sheet.open{clip-path:circle(150% at calc(100% - 44px) 44px)}
+.sheet a{font-family:var(--serif);font-size:42px;line-height:1.15;text-decoration:none;letter-spacing:-.02em}
+.sheet a.shop{color:var(--turmeric)}
+.sheet .mono{margin-top:auto;opacity:.6}
+
+
+/* ---------- garden reel ---------- */
+.greel{background:var(--ink);color:var(--bone);padding:clamp(90px,11vw,170px) 0;position:relative;overflow:hidden}
+.greel h2 em{color:var(--turmeric-2)}
+.greel .sechd p{color:rgba(243,237,223,.72)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,16vw,250px);gap:14px}
+.bx{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#17261c;isolation:isolate}
+.bx video,.bx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.bx:hover video{transform:scale(1.12)}
+.bx.in video{transform:scale(1)}
+.bx::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,16,11,.62),rgba(8,16,11,0) 46%);z-index:1;pointer-events:none}
+.bx figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(243,237,223,.9);line-height:1.5}
+.b-walk{grid-column:1/3;grid-row:1/3}.b-coco{grid-column:3/4;grid-row:1/3}.b-sour{grid-column:4/5;grid-row:1/2}
+.b-ging{grid-column:4/5;grid-row:2/3}.b-flow{grid-column:1/2;grid-row:3/4}.b-leaf{grid-column:2/4;grid-row:3/4}.b-berr{grid-column:4/5;grid-row:3/4}
+.greel .more{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.greel .tlink{color:var(--turmeric-2)}
+/* ---------- video cards (media) ---------- */
+.ytrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.ytc{text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.ytc .th{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 30px 60px -36px rgba(16,38,27,.6)}
+.ytc .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.ytc:hover .th img{transform:scale(1.05)}
+.ytc .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(217,161,52,.94);color:var(--ink);display:grid;place-items:center;font-size:18px;padding-left:4px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .5s var(--ease)}
+.ytc:hover .play{transform:scale(1.12)}
+.ytc .show{color:var(--moss);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.ytc .ttl{font-family:var(--serif);font-size:clamp(20px,1.6vw,24px);line-height:1.15;letter-spacing:-.01em}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;background:var(--ink);color:var(--bone);display:flex;align-items:flex-end}
+.hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-media video,.hero-media .hp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 28%}
+.hero-media .vwrap{position:absolute;inset:0;transform:scale(1.12);transition:transform 3.2s var(--ease)}
+.ready .hero-media .vwrap{transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(90deg,rgba(8,16,11,.78) 0%,rgba(8,16,11,.5) 30%,rgba(8,16,11,.08) 58%,rgba(8,16,11,0) 70%),
+  linear-gradient(0deg,rgba(8,16,11,.7) 0%,rgba(8,16,11,0) 42%),
+  linear-gradient(180deg,rgba(8,16,11,.5) 0%,rgba(8,16,11,0) 20%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:150px;padding-bottom:clamp(70px,10vh,120px)}
+.hero-txt{max-width:min(760px,50vw)}
+.hero .eyebrow{color:var(--turmeric-2)}
+.hero h1{font-size:clamp(60px,9.2vw,168px);font-weight:380;line-height:.86;margin:22px 0 30px;font-variation-settings:'SOFT' 50,'opsz' 144;color:#fbf6ea;text-shadow:0 6px 60px rgba(0,0,0,.35)}
+.hero .motto{color:#fbf6ea;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.hero .roles span{color:var(--bone);border-color:rgba(243,237,223,.38);background:rgba(11,21,16,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero .tlink{color:var(--bone)}
+.hero-src{position:absolute;right:var(--pad);bottom:26px;z-index:2;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,237,223,.72);max-width:44ch;text-align:right;line-height:1.6}
+.hero .scrollcue{z-index:2;color:var(--bone)}
+.hero .scrollcue i{background:linear-gradient(var(--bone),transparent)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.4s var(--ease)}
+.ready .hero h1 .ln>span{transform:none}
+.ready .hero h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.hero h1 em{color:var(--turmeric-2)}
+.motto{font-family:var(--serif);font-style:italic;font-weight:340;font-size:clamp(22px,2.3vw,34px);line-height:1.2;max-width:22ch;font-variation-settings:'SOFT' 100}
+.roles{margin:30px 0 38px;display:flex;flex-wrap:wrap;gap:10px}
+.roles span{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.35)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:22px 30px}
+.portrait{position:relative;justify-self:end;width:min(100%,520px)}
+.arch{position:relative;aspect-ratio:750/1060;border-radius:999px 999px 18px 18px;overflow:hidden;background:#c9c6bd;box-shadow:0 60px 100px -50px rgba(16,38,27,.55),0 0 0 1px rgba(11,21,16,.08)}
+.arch img{position:absolute;inset:-6% 0 0 0;width:100%;height:112%;object-fit:cover;object-position:50% 8%;transform:scale(1.14);transition:transform 2.4s var(--ease);filter:sepia(.08) contrast(1.03)}
+.ready .arch img{transform:scale(1)}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,248,230,.0) 55%,rgba(16,38,27,.35));mix-blend-mode:multiply}
+.arch-outline{position:absolute;inset:-14px;border:1px solid rgba(63,107,75,.35);border-radius:999px 999px 26px 26px;pointer-events:none}
+.badge{position:absolute;left:-86px;bottom:36px;width:150px;height:150px;border-radius:50%;background:var(--forest);color:var(--bone);display:grid;place-items:center;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.badge svg{position:absolute;inset:0;animation:spin 26s linear infinite}
+.badge text{font-family:var(--mono);font-size:10.6px;letter-spacing:.3em;fill:var(--bone);text-transform:uppercase}
+.badge b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;color:var(--turmeric)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fig{display:flex;justify-content:space-between;margin-top:22px;opacity:.65}
+.scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.55}
+.scrollcue i{width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- press marquee ---------- */
+.press{background:var(--forest);color:var(--sage-2);padding:30px 0;overflow:hidden;position:relative}
+.press .lab{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);z-index:2;background:var(--forest);padding-right:24px;color:var(--turmeric)}
+.track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.track span{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.4vw,52px);font-weight:330;padding:0 34px;white-space:nowrap;display:flex;align-items:center;gap:68px}
+.track span::after{content:"✦";font-style:normal;font-size:.45em;color:var(--turmeric);opacity:.8}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- story: scroll-driven film (WebGL) ---------- */
+.story{position:relative;height:640vh;background:var(--ink);color:var(--bone)}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--ink)}
+#filmgl{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;opacity:0;transition:opacity 1.2s var(--ease)}
+#filmgl.live{opacity:1}
+.posters{position:absolute;inset:0;z-index:0}
+.posters img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s var(--ease);transform:scale(1.04)}
+.posters img.on{opacity:1}
+.stage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:
+  linear-gradient(180deg,var(--ink) 0%,rgba(11,21,16,.2) 16%,rgba(11,21,16,0) 40%,rgba(11,21,16,.5) 74%,var(--ink) 100%),
+  linear-gradient(90deg,rgba(11,21,16,.66) 0%,rgba(11,21,16,.34) 40%,rgba(11,21,16,0) 64%),
+  radial-gradient(70% 55% at 18% 72%,rgba(11,21,16,.36),rgba(11,21,16,0) 70%)}
+.story-ui{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;padding:0 var(--pad) 14vh}
+.chapters{position:relative;min-height:360px}
+.chap{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(30px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);pointer-events:none}
+.chap.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.chap .num{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--turmeric);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.chap h3{font-size:clamp(48px,6.8vw,108px);margin:14px 0 22px;font-weight:350;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.chap h3 em{font-style:italic;color:var(--turmeric-2)}
+.chap blockquote{font-family:var(--serif);font-size:clamp(18px,1.55vw,23px);line-height:1.5;font-weight:380;max-width:36ch;color:#f6f0e2;text-shadow:0 2px 18px rgba(0,0,0,.75)}
+.chap blockquote::before{content:"“";color:var(--turmeric)}
+.chap blockquote::after{content:"”";color:var(--turmeric)}
+.reel{justify-self:end;align-self:start;margin-top:16vh;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,237,223,.7);text-align:right;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.reel b{display:block;font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:0;text-transform:none;font-size:clamp(56px,6vw,96px);line-height:1;color:var(--bone);margin-bottom:6px}
+.progress{position:absolute;left:var(--pad);right:var(--pad);bottom:5vh;z-index:4;display:flex;gap:18px}
+.progress div{flex:1;border-top:1px solid rgba(243,237,223,.25);padding-top:10px;position:relative;color:rgba(243,237,223,.62);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.progress div i{position:absolute;left:0;top:-1px;height:1px;background:var(--turmeric);width:0}
+.progress div.on{color:var(--bone)}
+
+/* ---------- credentials label ---------- */
+.creds{padding:clamp(100px,14vw,200px) 0;background:var(--bone)}
+.creds .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(40px,6vw,110px);align-items:center}
+.credpic{position:relative;border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 60px 110px -50px rgba(16,38,27,.6)}
+.credpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.credpic figcaption{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(243,237,223,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:10px 16px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.credr{display:grid;gap:clamp(44px,5vw,70px)}
+.creds h2{font-size:clamp(44px,5.6vw,92px)}
+.creds p.lead{margin-top:28px;max-width:44ch;font-size:18.5px;color:rgba(11,21,16,.78)}
+.label{background:#fbf8f0;border:1px solid var(--line);border-radius:6px;padding:28px 30px 24px;box-shadow:0 40px 80px -40px rgba(16,38,27,.35),0 2px 0 rgba(255,255,255,.8) inset;transform:rotate(-1.6deg);position:relative}
+.label::before{content:"";position:absolute;left:-1px;right:-1px;top:-9px;height:9px;background:radial-gradient(circle at 6px 9px,transparent 5px,#fbf8f0 5.5px) -1px 0/12px 9px repeat-x}
+.label .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.label .hd b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:44px;line-height:1}
+.label .who{font-family:var(--serif);font-size:26px;margin:16px 0 6px}
+.label dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin-top:12px}
+.label dt,.label dd{padding:12px 0;border-bottom:1px dashed var(--line)}
+.label dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--moss);padding-right:20px;white-space:nowrap}
+.label dd{font-size:16px}
+.label .ft{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:20px}
+.barcode{height:44px;flex:1;max-width:220px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px,var(--ink) 9px 12px,transparent 12px 14px)}
+.sig{font-family:var(--serif);font-style:italic;font-size:19px;text-align:right}
+
+/* ---------- big quote ---------- */
+.bigq{background:var(--paper);padding:clamp(110px,16vw,240px) 0;position:relative;overflow:hidden}
+.bigq .leafbg{position:absolute;right:-6vw;top:50%;width:46vw;max-width:700px;transform:translateY(-50%);opacity:.12}
+.bigq .leafbg path{fill:none;stroke:var(--moss);stroke-width:.6}
+.bigq q{display:block;quotes:none;font-family:var(--serif);font-weight:330;font-size:clamp(38px,5.4vw,90px);line-height:1.04;letter-spacing:-.025em;max-width:17ch;font-variation-settings:'SOFT' 80}
+.bigq q .w{opacity:.24;transition:opacity .25s}
+.bigq q em{font-style:italic;color:var(--moss)}
+.bigq cite{display:block;margin-top:40px;font-style:normal}
+
+/* ---------- apothecary ---------- */
+.apo{background:var(--bone);padding:clamp(100px,12vw,180px) 0 clamp(80px,10vw,140px)}
+.sechd{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(44px,6vw,80px)}
+.sechd p{max-width:42ch;color:rgba(11,21,16,.75);margin-top:20px}
+.programs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.prog{position:relative;border-radius:22px;overflow:hidden;background:#fff;text-decoration:none;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.prog:hover{transform:translateY(-8px);box-shadow:0 40px 70px -40px rgba(16,38,27,.45)}
+.prog .im{aspect-ratio:1/1;overflow:hidden;background:#f6f3ea}
+.prog .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.prog:hover .im img{transform:scale(1.05)}
+.prog .bd{padding:24px 26px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prog .t{font-family:var(--serif);font-size:30px;line-height:1.05;letter-spacing:-.02em}
+.prog .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
+.prog .pr{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+.prog .pr b{font-family:var(--serif);font-weight:400;font-size:28px}
+.prog .tag{position:absolute;top:16px;left:16px;background:var(--forest);color:var(--bone);border-radius:999px;padding:7px 12px}
+.index{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.index>div{border:1px solid var(--line);border-radius:22px;padding:26px 28px;background:rgba(255,255,255,.4)}
+.index h4{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:14px}
+.herbs{display:flex;flex-wrap:wrap;gap:8px}
+.herbs span{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:7px 12px;border-radius:999px;transition:background .4s,color .4s}
+.herbs span:hover{background:var(--forest);color:var(--bone)}
+.shelf-hd{display:flex;justify-content:space-between;align-items:baseline;margin:clamp(70px,9vw,120px) 0 28px;border-bottom:1px solid var(--line);padding-bottom:16px;gap:20px;flex-wrap:wrap}
+.shelf-hd h3{font-size:clamp(34px,3.6vw,56px)}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.item{text-decoration:none;display:block}
+.item .im{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.item .im img{width:100%;height:100%;object-fit:contain;padding:8%;transition:transform 1.2s var(--ease)}
+.item .im img.cover{object-fit:cover;padding:0}
+.item:hover .im img{transform:scale(1.06) rotate(-1deg)}
+.item .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;gap:10px}
+.item .n{font-family:var(--serif);font-size:22px;line-height:1.1}
+.item .p{font-family:var(--mono);font-size:13px;letter-spacing:.06em;white-space:nowrap}
+.merch{margin-top:46px;text-align:center}
+
+/* ---------- library ---------- */
+.lib{background:var(--forest);color:var(--bone);padding:clamp(100px,12vw,180px) 0;position:relative;overflow:hidden}
+.lib .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,110px)}
+.lib-l{position:sticky;top:110px;align-self:start}
+.lib-l h2{color:var(--bone)}
+.lib-l h2 em{color:var(--turmeric-2)}
+.lib-l p{margin-top:22px;color:rgba(243,237,223,.75);max-width:34ch}
+.lib-l .cut{margin-top:34px;width:min(100%,540px);filter:drop-shadow(0 40px 50px rgba(0,0,0,.45))}
+.book{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);padding:46px 0;border-top:1px solid var(--line-l);align-items:center}
+.book:last-of-type{border-bottom:1px solid var(--line-l)}
+.cover3d{perspective:900px}
+.cover3d a{display:block;transform-style:preserve-3d;transition:transform .5s var(--ease);border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.7)}
+.cover3d img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
+.book h3{font-size:clamp(32px,3.2vw,50px);margin-bottom:14px}
+.book blockquote{font-family:var(--serif);font-style:italic;font-weight:320;font-size:19px;line-height:1.45;color:rgba(243,237,223,.85);max-width:44ch}
+.formats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.formats a{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line-l);border-radius:999px;padding:10px 15px;transition:background .4s,color .4s,border-color .4s}
+.formats a b{font-weight:500;color:var(--turmeric-2);margin-left:6px}
+.formats a:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.formats a:hover b{color:var(--moss)}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.extra{display:flex;gap:18px;align-items:center;text-decoration:none;border:1px solid var(--line-l);border-radius:18px;padding:14px;transition:background .4s}
+.extra:hover{background:rgba(243,237,223,.06)}
+.extra img{width:84px;height:84px;object-fit:cover;border-radius:10px;background:#fff;flex:none}
+.extra .n{font-family:var(--serif);font-size:19px;line-height:1.15}
+.extra .p{font-family:var(--mono);font-size:12px;color:var(--turmeric-2);margin-top:6px}
+
+/* ---------- tour ---------- */
+.tour{background:var(--ink);color:var(--bone);padding:clamp(90px,11vw,170px) 0 clamp(100px,12vw,180px);overflow:hidden;position:relative}
+.tour::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 80% 10%,rgba(217,161,52,.16),transparent 70%),radial-gradient(700px 600px at 0% 80%,rgba(63,107,75,.25),transparent 70%);pointer-events:none}
+.giant{font-family:var(--serif);font-weight:330;font-size:clamp(90px,17vw,300px);line-height:.85;letter-spacing:-.04em;white-space:nowrap;will-change:transform;position:relative}
+.giant em{font-style:italic;color:var(--turmeric)}
+.giant .o{-webkit-text-stroke:1px rgba(243,237,223,.5);color:transparent}
+.tour-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,5vw,80px);margin-top:clamp(40px,5vw,70px);align-items:start;position:relative}
+.tour-top .intro{font-family:var(--serif);font-size:clamp(22px,2.2vw,32px);line-height:1.25;font-weight:330;max-width:26ch}
+.tour-top .intro em{color:var(--turmeric-2)}
+.next{border:1px solid rgba(217,161,52,.5);border-radius:26px;padding:clamp(24px,3vw,36px);background:linear-gradient(160deg,rgba(217,161,52,.14),rgba(217,161,52,.02));position:relative}
+.next .city{font-family:var(--serif);font-size:clamp(46px,5vw,76px);line-height:.95;margin:14px 0 10px;letter-spacing:-.03em}
+.next .meta{color:rgba(243,237,223,.8)}
+.count{display:flex;gap:26px;margin:24px 0}
+.count div b{display:block;font-family:var(--serif);font-weight:350;font-size:46px;line-height:1;color:var(--turmeric-2)}
+.count div span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.next .btns{display:flex;flex-wrap:wrap;gap:12px}
+.route{margin-top:clamp(70px,9vw,120px);position:relative}
+.route-hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line-l);padding-bottom:16px;margin-bottom:6px;gap:20px;flex-wrap:wrap}
+.route-hd h3{font-size:clamp(30px,3vw,46px)}
+.stop{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.2fr) 120px;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line-l);transition:background .4s,padding .4s}
+.stop .d{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,237,223,.65)}
+.stop .c{font-family:var(--serif);font-size:clamp(26px,2.6vw,40px);letter-spacing:-.02em;line-height:1}
+.stop .v{color:rgba(243,237,223,.7);font-size:15px;line-height:1.4}
+.stop .s{justify-self:end;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:7px 11px;border-radius:999px;border:1px solid var(--line-l);white-space:nowrap}
+.stop.past .c{color:rgba(243,237,223,.4)}
+.stop.past .s{opacity:.55}
+.stop.next-stop{background:linear-gradient(90deg,rgba(217,161,52,.12),transparent);padding-left:16px;padding-right:16px;border-radius:10px}
+.stop.next-stop .s{background:var(--turmeric);color:var(--ink);border-color:var(--turmeric)}
+.convo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(70px,9vw,110px)}
+.convo div{border:1px solid var(--line-l);border-radius:20px;padding:26px 22px 30px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .5s,background .5s}
+.convo div:hover{border-color:var(--turmeric);background:rgba(217,161,52,.06)}
+.convo i{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.16em;color:var(--turmeric)}
+.convo b{font-family:var(--serif);font-weight:350;font-size:clamp(24px,2.1vw,31px);line-height:1.08;letter-spacing:-.015em}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:16px;margin-top:16px;align-items:stretch}
+.tier{border:1px solid var(--line-l);border-radius:20px;padding:28px}
+.tier.vip{border-color:rgba(217,161,52,.55);background:rgba(217,161,52,.05)}
+.tier h4{font-family:var(--serif);font-weight:380;font-size:30px;display:flex;justify-content:space-between;align-items:baseline}
+.tier h4 b{font-weight:350;color:var(--turmeric-2)}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:9px 0;border-top:1px solid var(--line-l);font-size:15.5px;color:rgba(243,237,223,.82)}
+.stagepic{border-radius:20px;overflow:hidden;position:relative;min-height:260px}
+.stagepic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.04)}
+.stagepic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,38,27,0) 45%,rgba(16,38,27,.7))}
+.stagepic span{position:absolute;left:18px;bottom:16px;z-index:2}
+.reviews{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.reviews figure{border-top:1px solid var(--line-l);padding:26px 4px 0}
+.reviews blockquote{font-family:var(--serif);font-style:italic;font-weight:320;font-size:clamp(19px,1.6vw,23px);line-height:1.4;color:rgba(243,237,223,.9)}
+.reviews figcaption{margin-top:14px}
+.sponsor{margin-top:44px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:rgba(243,237,223,.75)}
+.sponsor a{color:var(--turmeric-2)}
+
+/* ---------- tribe ---------- */
+.tribe{background:var(--sage-2);padding:clamp(100px,12vw,180px) 0;position:relative;overflow:hidden}
+.tribe .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.rings{position:relative;aspect-ratio:1;width:min(100%,560px);justify-self:center}
+.rings i{position:absolute;border-radius:50%;border:1px solid rgba(16,38,27,.28);inset:calc(var(--k)*8%);animation:breath 7s ease-in-out infinite;animation-delay:calc(var(--k)*-.6s)}
+.rings i:nth-child(odd){border-style:dashed;border-color:rgba(63,107,75,.4)}
+.rings .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--moss);top:50%;left:50%;margin:-6px;transform:rotate(var(--a)) translateX(var(--r)) ;animation:orbit var(--t) linear infinite}
+.rings .core{position:absolute;inset:36%;border-radius:50%;background:var(--forest);color:var(--bone);display:grid;place-items:center;text-align:center;box-shadow:0 30px 60px -20px rgba(16,38,27,.6)}
+.rings .core b{font-family:var(--serif);font-style:italic;font-weight:350;font-size:clamp(28px,3.4vw,50px);line-height:1}
+@keyframes breath{50%{transform:scale(1.035)}}
+@keyframes orbit{from{transform:rotate(var(--a)) translateX(var(--r)) rotate(0)}to{transform:rotate(calc(var(--a) + 360deg)) translateX(var(--r))}}
+.tribe p.body{margin:24px 0 34px;max-width:44ch;font-size:18px;color:rgba(11,21,16,.8)}
+
+/* ---------- speak ---------- */
+.speak{background:var(--bone);padding:clamp(100px,12vw,180px) 0}
+.speak .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,100px);align-items:start}
+.speak-pic{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5}
+.speak-pic img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.speak-pic .chip{position:absolute;left:18px;bottom:18px;background:rgba(243,237,223,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 14px;border-radius:999px}
+.speak h2{font-size:clamp(44px,5.4vw,88px)}
+.speak .topics{font-family:var(--serif);font-size:clamp(21px,1.9vw,27px);line-height:1.35;margin:28px 0 8px;max-width:30ch;font-weight:340}
+.venues{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
+.venues span{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px;background:rgba(255,255,255,.45)}
+form.book-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;border:1px solid var(--line);border-radius:22px;padding:26px;background:rgba(255,255,255,.5)}
+form.book-form label{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
+form.book-form .full{grid-column:1/-1}
+form.book-form input,form.book-form select,form.book-form textarea{font:inherit;font-family:var(--sans);font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 0;outline:none;border-radius:0;width:100%}
+form.book-form input:focus,form.book-form textarea:focus,form.book-form select:focus{border-bottom-color:var(--moss)}
+form.book-form textarea{min-height:90px;resize:vertical}
+.formfoot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+.note{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+
+/* ---------- media ---------- */
+.media{background:var(--paper);padding:clamp(90px,11vw,160px) 0}
+.pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pod{border:1px solid var(--line);border-radius:22px;padding:28px;text-decoration:none;display:flex;flex-direction:column;gap:16px;min-height:280px;background:rgba(255,255,255,.35);transition:background .5s,transform .6s var(--ease)}
+.pod:hover{background:#fff;transform:translateY(-6px)}
+.pod .show{color:var(--moss)}
+.pod .ttl{font-family:var(--serif);font-size:clamp(25px,2.2vw,32px);line-height:1.1;letter-spacing:-.015em}
+.pod .wave{margin-top:auto;height:34px;display:flex;align-items:center;gap:3px}
+.pod .wave i{flex:1;background:var(--moss);border-radius:2px;opacity:.45;height:calc(var(--h)*1%);animation:wv 1.6s ease-in-out infinite;animation-delay:calc(var(--h)*-20ms)}
+.pod:hover .wave i{opacity:.9}
+@keyframes wv{50%{transform:scaleY(.4)}}
+.socials{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:44px;align-items:center}
+.socials a{font-family:var(--serif);font-size:clamp(24px,2.4vw,36px);text-decoration:none;letter-spacing:-.015em;border-bottom:1px solid transparent;transition:border-color .4s}
+.socials a:hover{border-color:currentColor}
+.socials a small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-right:10px}
+
+/* ---------- newsletter ---------- */
+.letter{background:var(--moss);color:var(--bone);padding:clamp(90px,11vw,160px) 0;position:relative;overflow:hidden}
+.letter .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.letter h2{color:var(--bone)}
+.letter h2 em{color:var(--turmeric-2)}
+.letter p{margin-top:20px;font-size:19px;max-width:36ch;color:rgba(243,237,223,.88)}
+.signup{display:flex;border-bottom:1px solid rgba(243,237,223,.6);padding-bottom:10px;gap:12px}
+.signup input{flex:1;min-width:0;font:inherit;font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);background:transparent;border:0;color:var(--bone);outline:none}
+.signup input::placeholder{color:rgba(243,237,223,.45)}
+.signup button{border:0;background:var(--bone);color:var(--forest);border-radius:999px;padding:14px 22px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+
+/* ---------- footer ---------- */
+footer{background:var(--forest);color:var(--bone);padding:clamp(70px,9vw,120px) 0 30px;overflow:hidden}
+.foot-grid{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));gap:30px;padding-bottom:60px;border-bottom:1px solid var(--line-l)}
+.foot-grid h5{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--turmeric);margin-bottom:14px}
+.foot-grid a{display:block;text-decoration:none;color:rgba(243,237,223,.8);padding:4px 0;transition:color .3s}
+.foot-grid a:hover{color:var(--bone)}
+.foot-grid .mot{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.2;max-width:16ch}
+.wordmark{font-family:var(--serif);font-weight:330;font-size:clamp(60px,14.5vw,250px);letter-spacing:-.045em;line-height:.9;margin:40px 0 20px;white-space:nowrap;color:var(--bone);opacity:.95}
+.wordmark em{font-style:italic;color:var(--turmeric)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(243,237,223,.6);font-size:14px}
+.concept{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--turmeric-2)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);z-index:150;background:var(--ink);color:var(--bone);padding:14px 20px;border-radius:999px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;transition:transform .6s var(--ease);max-width:calc(100vw - 40px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .nav-pill a:not(.shop){display:none}
+  .burger{display:block}
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .convo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiers{grid-template-columns:1fr 1fr}.stagepic{grid-column:1/-1}
+  .pods{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  body{font-size:17px}
+  .nav{padding:14px var(--pad)}
+  .nav-pill{display:none}.burger{display:block}
+  .hero .wrap{padding-top:110px;padding-bottom:64px}
+  .hero-txt{max-width:none}
+  .hero::before{background:linear-gradient(0deg,rgba(8,16,11,.86) 0%,rgba(8,16,11,.55) 38%,rgba(8,16,11,0) 64%),linear-gradient(180deg,rgba(8,16,11,.5) 0%,rgba(8,16,11,0) 18%)}
+  .hero-src{left:var(--pad);right:var(--pad);bottom:18px;text-align:left;font-size:9.5px}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:10px}
+  .bento .bx{grid-column:auto;grid-row:auto}
+  .bento .b-walk{grid-column:1/3;grid-row:span 2}
+  .bento .b-walk video{object-position:22% 35%!important}
+  .bento .b-coco{grid-row:span 2}
+  .bento .b-leaf{grid-column:1/3}
+  .ytrow{grid-template-columns:1fr 1fr;gap:14px}
+  .portrait{justify-self:center;width:min(86%,420px);order:-1;margin-top:10px}
+  .badge{left:-14px;bottom:-30px;width:108px;height:108px}
+  .fig{justify-content:flex-end;gap:18px}
+  .badge text{font-size:9.6px}
+  .badge b{font-size:26px}
+  .hero h1{font-size:clamp(58px,17vw,110px);margin:16px 0 22px}
+  .scrollcue{display:none}
+  .story-ui{grid-template-columns:1fr;padding-bottom:16vh;align-items:end}
+  .reel{position:absolute;top:12vh;right:var(--pad);margin:0}
+  .reel b{font-size:52px}
+  .chapters{min-height:62vh}
+  .chap h3{font-size:clamp(44px,13vw,72px)}
+  .chap blockquote{font-size:18px}
+  .progress div span{font-size:10px;letter-spacing:.1em}
+  .credpic{max-width:440px;width:100%;justify-self:center}
+  .creds .wrap,.lib .wrap,.tribe .wrap,.speak .wrap,.letter .wrap,.tour-top{grid-template-columns:1fr}
+  .label{transform:rotate(-1deg);padding:24px 20px 20px}
+  .label dl{grid-template-columns:1fr}
+  .label dt{padding:12px 0 0;border-bottom:0}
+  .label dd{padding:4px 0 12px}
+  .programs{grid-template-columns:1fr}
+  .index{grid-template-columns:1fr}
+  .lib-l{position:relative;top:0}
+  .lib-l .cut{width:min(78%,320px)}
+  .book{grid-template-columns:1fr;gap:22px;padding:36px 0}
+  .cover3d{max-width:240px}
+  .extras{grid-template-columns:1fr}
+  .stop{grid-template-columns:1fr auto;gap:6px 14px;padding:18px 0}
+  .stop .d{grid-column:1/-1}
+  .stop .c{grid-column:1}.stop .s{grid-column:2;grid-row:2}
+  .stop .v{grid-column:1/-1}
+  .stop.next-stop{padding-left:12px;padding-right:12px}
+  .convo{grid-template-columns:1fr}
+  .convo div{min-height:0;gap:26px}
+  .tiers{grid-template-columns:1fr}
+  .reviews{grid-template-columns:1fr}
+  .rings{width:min(88%,420px)}
+  .tribe .txt{order:-1}
+  form.book-form{grid-template-columns:1fr;padding:20px}
+  .pods{grid-template-columns:1fr}
+  .pod{min-height:220px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid>div:first-child{grid-column:1/-1}
+  .signup{flex-direction:column;align-items:stretch;border-bottom:0}
+  .signup input{border-bottom:1px solid rgba(243,237,223,.6);padding-bottom:10px}
+  .signup button{align-self:flex-start;margin-top:14px}
+  .count{gap:18px}
+  .count div b{font-size:38px}
+  .route-hd{flex-direction:column;align-items:flex-start;gap:10px}
+  .mono,.src,.prog .k,.formats a,.stop .d,.stop .s,.herbs span,.roles span,form.book-form label,.note,.concept,.socials a small,.count div span,.chip,.fig{font-size:12.5px!important}
+  .stop .v,.tier li,.venues span,.legal,.extra .p,.item .p{font-size:16px}
+  .btn,.tlink,.signup button{font-size:13px}
+}
+@media (max-width:420px){
+  .roles span{font-size:10.5px;letter-spacing:.1em;padding:8px 11px}
+  .btn{padding:15px 20px;font-size:11.5px;letter-spacing:.12em}
+  .next .btns .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- preloader: Rx becomes a leaf -->
+<div id="pre" aria-hidden="true">
+  <div class="mk">
+    <div class="rx">Rx</div>
+    <svg viewBox="0 0 120 120"><path d="M60 104 C 60 80, 58 52, 60 16 M60 16 C 92 30, 100 70, 60 104 C 20 70, 28 30, 60 16 M60 44 L 76 34 M60 62 L 80 50 M60 80 L 78 70 M60 44 L 44 34 M60 62 L 40 50 M60 80 L 42 70"/></svg>
+  </div>
+  <div class="lbl mono">Holistic ReEngineering</div>
+</div>
+
+<!-- nav -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top">Dr. Bobby Price <small>PharmD</small></a>
+  <nav class="nav-pill" aria-label="Main">
+    <a href="#story">Story</a>
+    <a href="#apothecary">Apothecary</a>
+    <a href="#library">Books</a>
+    <a href="#tour">Tour</a>
+    <a href="#tribe">Tribe</a>
+    <a href="#speak">Book him</a>
+    <a class="shop" href="https://drbobbyprice.com/collections/all" target="_blank" rel="noopener">Shop ↗</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Mobile">
+  <a href="#story">Story</a>
+  <a href="#apothecary">Apothecary</a>
+  <a href="#library">Books</a>
+  <a href="#tour">Heal My People Tour</a>
+  <a href="#tribe">The Tribe</a>
+  <a href="#speak">Book him to speak</a>
+  <a class="shop" href="https://drbobbyprice.com/collections/all" target="_blank" rel="noopener">Shop ↗</a>
+  <div class="mono">Holistic ReEngineering · Atlanta, Georgia</div>
+</nav>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true"><div class="vwrap" id="heroDrift">
+    <img class="hp" src="assets/video/hero-garden.jpg" alt="">
+    <video id="heroVid" muted loop playsinline preload="auto" poster="assets/video/hero-garden.jpg" data-sm="assets/video/hero-garden-sm.mp4" data-lg="assets/video/hero-garden.mp4"></video>
+  </div></div>
+  <div class="wrap">
+    <div class="hero-txt">
+      <div class="mono eyebrow rv">Holistic ReEngineering · Atlanta, Georgia</div>
+      <h1><span class="ln"><span>Dr. Bobby</span></span><span class="ln"><span><em>J. Price</em></span></span></h1>
+      <p class="motto rv d1" data-src="drbobbyprice.com home page">Health is the greatest form of wealth.</p>
+      <div class="roles rv d2">
+        <span>Doctor of Pharmacy</span><span>Plant-based nutritionist</span><span>Exercise physiologist</span>
+      </div>
+      <div class="cta-row rv d3">
+        <a class="btn btn-gold" href="https://drbobbyprice.com/collections/all" target="_blank" rel="noopener"><span>Visit the Apothecary</span><span class="ar">→</span></a>
+        <a class="tlink" href="#tour">Heal My People Tour</a>
+      </div>
+    </div>
+  </div>
+  <p class="hero-src mono">Filmed in his garden · from his YouTube video “7 Herbs in My Medicine Cabinet”</p>
+  <div class="scrollcue mono"><span>Scroll</span><i></i></div>
+</section>
+
+<!-- ============ PRESS ============ -->
+<section class="press" aria-label="As seen on">
+  <div class="lab mono">As seen on</div>
+  <div class="track" aria-hidden="true">
+    <span>Parade</span><span>HuffPost</span><span>FOX 5</span><span>Medium</span><span>Thrive Global</span>
+    <span>Parade</span><span>HuffPost</span><span>FOX 5</span><span>Medium</span><span>Thrive Global</span>
+  </div>
+  <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">As seen on Parade, HuffPost, FOX 5, Medium and Thrive Global</span>
+</section>
+
+<!-- ============ STORY (pinned film) ============ -->
+<section class="story" id="story" aria-label="His story, in five scenes, filmed from his own videos">
+  <div class="stage">
+    <div class="posters" aria-hidden="true">
+      <img class="on" src="assets/film/s1.jpg" alt="">
+      <img src="assets/film/s2.jpg" alt="">
+      <img src="assets/film/s3.jpg" alt="">
+      <img src="assets/film/s4.jpg" alt="">
+    </div>
+    <canvas id="filmgl" aria-hidden="true"></canvas>
+    <div class="story-ui">
+      <div class="chapters">
+        <article class="chap on" data-i="0">
+          <div class="num">I · The Pharmacy</div>
+          <h3>Behind the <em>counter.</em></h3>
+          <blockquote data-src="About page">Extensive clinical experience in the hospital setting, one on one patient contact in community pharmacy, and health care regulatory experience with the Food and Drug Administration (FDA).</blockquote>
+          <span class="src">From his About page</span>
+        </article>
+        <article class="chap" data-i="1">
+          <div class="num">II · The Turn</div>
+          <h3>Around the <em>world.</em></h3>
+          <blockquote data-src="About page">Since that time he has traveled the world studying with herbalists, shamans, and spiritual gurus learning the magical art of healing the mind, body, and soul.</blockquote>
+          <span class="src">From his About page</span>
+        </article>
+        <article class="chap" data-i="2">
+          <div class="num">III · The Plant</div>
+          <h3>Back to the <em>earth.</em></h3>
+          <blockquote data-src="About page">Now instead of filling synthetic prescriptions, Dr. Price uses plant-based foods, herbal medicine, and holistic techniques to help others restore their well-being.</blockquote>
+          <span class="src">From his About page</span>
+        </article>
+        <article class="chap" data-i="3">
+          <div class="num">IV · The Stage</div>
+          <h3>Heal my <em>people.</em></h3>
+          <blockquote data-src="Heal My People Tour page">Come laugh, learn, cry, heal, and walk away transformed by the experience.</blockquote>
+          <span class="src">From his Heal My People Tour page</span>
+        </article>
+        <article class="chap" data-i="4">
+          <div class="num">V · The Table</div>
+          <h3>One <em>table.</em></h3>
+          <blockquote data-src="Heal My People Tour page">You don't want to miss this opportunity to Heal in ALL aspects of your life!</blockquote>
+          <span class="src">From his Heal My People Tour page</span>
+        </article>
+      </div>
+      <div class="reel" aria-hidden="true"><b id="reelN">I</b><span id="reelT">Scene one of five</span></div>
+    </div>
+    <div class="progress mono" aria-hidden="true">
+      <div class="on"><i></i><span>Pharmacy</span></div>
+      <div><i></i><span>The plant</span></div>
+      <div><i></i><span>The stage</span></div>
+      <div><i></i><span>The kitchen</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDENTIALS ============ -->
+<section class="creds" id="credentials">
+  <div class="wrap">
+    <figure class="credpic rv"><img src="assets/img/hero-portrait.jpg" alt="Dr. Bobby J. Price in his white coat embroidered Plant-Based PharmD"><figcaption class="mono">Plant-Based PharmD</figcaption></figure>
+    <div class="credr">
+    <div>
+      <div class="mono eyebrow rv">The record</div>
+      <h2 class="rv d1" style="margin-top:22px">A pharmacist who <em>reads the label</em> on both sides.</h2>
+      <p class="lead rv d2">Trained in chemistry and medicine, and certified in plant-based nutrition. He knows the prescription and the plant, which is why people listen.</p>
+    </div>
+    <div class="label rv d2">
+      <div class="hd"><b>Rx</b><span class="mono">Holistic ReEngineering</span></div>
+      <div class="who">Dr. Bobby J. Price, PharmD</div>
+      <div class="mono" style="opacity:.6">Atlanta, Georgia</div>
+      <dl>
+        <dt>Doctorate</dt><dd>Doctor of Pharmacy, Mercer University</dd>
+        <dt>Studies</dt><dd>Chemistry and Exercise Science, Georgia State University</dd>
+        <dt>Certificate</dt><dd>Plant-Based Nutrition, Cornell University</dd>
+        <dt>License</dt><dd>Georgia pharmacist, active</dd>
+        <dt>Practice</dt><dd>Hospital and community pharmacy</dd>
+        <dt>Regulatory</dt><dd>Health care regulatory work with the FDA</dd>
+      </dl>
+      <div class="ft"><div class="barcode"></div><div class="sig">Vegucation<br>over medication.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BIG QUOTE ============ -->
+<section class="bigq" aria-label="In his words">
+  <svg class="leafbg" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 104 C 60 80, 58 52, 60 16 M60 16 C 92 30, 100 70, 60 104 C 20 70, 28 30, 60 16 M60 44 L 76 34 M60 62 L 80 50 M60 80 L 78 70 M60 44 L 44 34 M60 62 L 40 50 M60 80 L 42 70"/></svg>
+  <div class="wrap">
+    <div class="mono eyebrow" style="margin-bottom:34px">In his words</div>
+    <q id="bq" data-src="About page">When we align our lives with <em>nature</em>, our bodies have an innate ability to <em>heal.</em></q>
+    <cite class="mono">Dr. Bobby J. Price · from his About page</cite>
+  </div>
+</section>
+
+<!-- ============ GARDEN REEL ============ -->
+<section class="greel" id="garden" aria-label="Clips from his own YouTube channel">
+  <div class="wrap">
+    <div class="sechd">
+      <div>
+        <div class="mono eyebrow rv">On camera</div>
+        <h2 class="rv d1" style="margin-top:22px">Out in the <em>garden.</em></h2>
+      </div>
+      <p class="rv d2">Clips from his own YouTube channel.</p>
+    </div>
+    <div class="bento">
+      <figure class="bx b-walk rv"><video muted loop playsinline preload="none" poster="assets/video/r-walk.jpg" data-src="assets/video/r-walk.mp4" style="object-position:25% 50%"></video><figcaption class="mono">From “7 Herbs in My Medicine Cabinet”</figcaption></figure>
+      <figure class="bx b-coco rv"><video muted loop playsinline preload="none" poster="assets/video/r-coconut.jpg" data-src="assets/video/r-coconut.mp4" style="object-position:54% 40%"></video><figcaption class="mono">From “From Pills to Plants”</figcaption></figure>
+      <figure class="bx b-sour rv"><video muted loop playsinline preload="none" poster="assets/video/r-soursop.jpg" data-src="assets/video/r-soursop.mp4" style="object-position:78% 40%"></video><figcaption class="mono">From “7 Herbs in My Medicine Cabinet”</figcaption></figure>
+      <figure class="bx b-ging rv"><video muted loop playsinline preload="none" poster="assets/video/r-ginger.jpg" data-src="assets/video/r-ginger.mp4" style="object-position:50% 50%"></video><figcaption class="mono">From “7 Herbs in My Medicine Cabinet”</figcaption></figure>
+      <figure class="bx b-flow rv"><video muted loop playsinline preload="none" poster="assets/video/r-flowers.jpg" data-src="assets/video/r-flowers.mp4" style="object-position:50% 50%"></video><figcaption class="mono">From “7 Herbs in My Medicine Cabinet”</figcaption></figure>
+      <figure class="bx b-leaf rv"><video muted loop playsinline preload="none" poster="assets/video/r-leaf.jpg" data-src="assets/video/r-leaf.mp4" style="object-position:50% 50%"></video><figcaption class="mono">From “7 Herbs in My Medicine Cabinet”</figcaption></figure>
+      <figure class="bx b-berr rv"><video muted loop playsinline preload="none" poster="assets/video/r-berries.jpg" data-src="assets/video/r-berries.mp4" style="object-position:50% 50%"></video><figcaption class="mono">From “7 Herbs in My Medicine Cabinet”</figcaption></figure>
+    </div>
+    <div class="more rv"><span class="mono" style="opacity:.6;font-size:11px;letter-spacing:.14em;text-transform:uppercase">YouTube · @DrBobbyPrice</span><a class="tlink" href="https://www.youtube.com/@DrBobbyPrice" target="_blank" rel="noopener">Watch on his channel →</a></div>
+  </div>
+</section>
+
+<!-- ============ APOTHECARY ============ -->
+<section class="apo" id="apothecary">
+  <div class="wrap">
+    <div class="sechd">
+      <div>
+        <div class="mono eyebrow rv">The Apothecary</div>
+        <h2 class="rv d1" style="margin-top:22px">Herbs, minerals <em>&amp; the sea.</em></h2>
+        <p class="rv d2">His herbal detox programs, mineral formulas and Irish sea moss, from Dr. Price's own shop. Every button opens the real product page.</p>
+      </div>
+      <a class="btn btn-ghost rv d3" href="https://drbobbyprice.com/collections/all" target="_blank" rel="noopener"><span>Shop everything</span><span class="ar">→</span></a>
+    </div>
+
+    <div class="programs">
+      <a class="prog rv" href="https://drbobbyprice.com/products/14-day-herbal-detox" target="_blank" rel="noopener">
+        <div class="im"><img src="assets/img/p-14day.jpg" alt="14-Day Herbal Detox: Parasite Candida Cleanse and Tummy TeaTox pouches"></div>
+        <div class="bd"><span class="k">14 days · 2 blends</span><span class="t">14-Day Herbal Detox</span>
+          <div class="pr"><b>$100</b><span class="mono">View ↗</span></div></div>
+      </a>
+      <a class="prog rv d1" href="https://drbobbyprice.com/products/28-day-herbal-detox" target="_blank" rel="noopener">
+                <div class="im"><img src="assets/img/p-28day.jpg" alt="28-Day Herbal Detox pouches"></div>
+        <div class="bd"><span class="k">28 days · 4 packages</span><span class="t">28-Day Herbal Detox</span>
+          <div class="pr"><b>$150</b><span class="mono">View ↗</span></div></div>
+      </a>
+      <a class="prog rv d2" href="https://drbobbyprice.com/products/28-day-detox-bundle-package-use-code-bundle-to-save-15-off" target="_blank" rel="noopener">
+        <div class="im"><img src="assets/img/p-28bundle.jpg" alt="28-Day Detox Bundle Package"></div>
+        <div class="bd"><span class="k">The full bundle</span><span class="t">28-Day Detox Bundle Package</span>
+          <div class="pr"><b>$190</b><span class="mono">View ↗</span></div></div>
+      </a>
+    </div>
+
+    <div class="index">
+      <div class="rv">
+        <div class="mono" style="color:var(--moss);margin-bottom:8px">In the blend</div>
+        <h4>Parasite Candida Cleanse</h4>
+        <div class="herbs"><span>Black Walnut Hull</span><span>Burdock</span><span>Clove</span><span>Neem</span><span>Oregano</span><span>Pau D'Arco</span><span>Wormwood</span><span>Lavender</span></div>
+      </div>
+      <div class="rv d1">
+        <div class="mono" style="color:var(--moss);margin-bottom:8px">In the blend</div>
+        <h4>Tummy TeaTox</h4>
+        <div class="herbs"><span>Cascara</span><span>Dandelion</span><span>Marshmallow</span><span>Rhubarb</span><span>Sage</span><span>Senna</span><span>Slippery Elm</span></div>
+      </div>
+    </div>
+    <span class="src" style="display:block;margin-top:14px">Ingredients as listed on his product pages</span>
+
+    <div class="shelf-hd">
+      <h3 class="rv">The mineral <em>shelf</em></h3>
+      <a class="tlink rv" href="https://drbobbyprice.com/collections/all" target="_blank" rel="noopener">All products ↗</a>
+    </div>
+    <div class="shelf">
+      <a class="item rv" href="https://drbobbyprice.com/products/multi-mineral-plus" target="_blank" rel="noopener">
+        <div class="im"><img src="assets/img/p-multimineral.jpg" alt="Multi-Mineral Plus bottle"></div>
+        <div class="row"><span class="n">Multi-Mineral Plus</span><span class="p">$33</span></div>
+      </a>
+      <a class="item rv d1" href="https://drbobbyprice.com/products/herbal-iron" target="_blank" rel="noopener">
+        <div class="im"><img src="assets/img/p-iron.jpg" alt="Herbal Iron bottle"></div>
+        <div class="row"><span class="n">Herbal Iron</span><span class="p">$33</span></div>
+      </a>
+      <a class="item rv d2" href="https://drbobbyprice.com/products/irish-seamoss-chondrus-crispus" target="_blank" rel="noopener">
+        <div class="im"><img src="assets/img/p-seamoss.jpg" alt="Irish SeaMoss pouches"></div>
+        <div class="row"><span class="n">Irish SeaMoss</span><span class="p">from $25</span></div>
+      </a>
+      <a class="item rv d3" href="https://drbobbyprice.com/products/immunity-elixir" target="_blank" rel="noopener">
+        <div class="im"><img class="cover" src="assets/img/p-immunity.jpg" alt="Immunity Elixir dropper bottle"></div>
+        <div class="row"><span class="n">Immunity Elixir</span><span class="p">$55</span></div>
+      </a>
+    </div>
+    <div class="merch rv"><a class="tlink" href="https://drbobbyprice.com/collections/apparel-merch" target="_blank" rel="noopener">Apparel &amp; merch ↗</a></div>
+  </div>
+</section>
+
+<!-- ============ LIBRARY ============ -->
+<section class="lib" id="library">
+  <div class="wrap">
+    <div class="lib-l">
+      <div class="mono eyebrow rv" style="color:var(--turmeric)">The Library</div>
+      <h2 class="rv d1" style="margin-top:22px">Read it <em>before</em> you take it.</h2>
+      <p class="rv d2">Three books: the case, the kitchen, and the life lessons.</p>
+      <img class="cut rv d3" src="assets/img/portrait-pointing-book.png" alt="Dr. Bobby Price pointing to his book Vegucation Over Medication">
+    </div>
+    <div class="lib-r">
+      <article class="book rv">
+        <div class="cover3d"><a href="https://drbobbyprice.com/products/vegucation-over-medication-book" target="_blank" rel="noopener"><img src="assets/img/b-vegucation.jpg" alt="Vegucation Over Medication book cover"></a></div>
+        <div>
+          <div class="mono" style="color:var(--turmeric);margin-bottom:12px">Book one</div>
+          <h3>Vegucation Over Medication</h3>
+          <blockquote data-src="About page">In his book, Dr. Price exposes the myths, lies, and truths about modern foods and medicines.</blockquote>
+          <div class="formats">
+            <a href="https://drbobbyprice.com/products/vegucation-over-medication-book" target="_blank" rel="noopener">Paperback<b>$25</b></a>
+            <a href="https://drbobbyprice.com/products/vegucation-over-medication-ebook" target="_blank" rel="noopener">eBook<b>$19.99</b></a>
+          </div>
+        </div>
+      </article>
+      <article class="book rv">
+        <div class="cover3d"><a href="https://drbobbyprice.com/products/dr-bobbys-healing-recipes-and-remedies" target="_blank" rel="noopener"><img src="assets/img/b-recipes.jpg" alt="Dr. Bobby's Recipes and Remedies cover"></a></div>
+        <div>
+          <div class="mono" style="color:var(--turmeric);margin-bottom:12px">Book two</div>
+          <h3>Dr. Bobby's Healing Recipes &amp; Remedies</h3>
+          <blockquote data-src="product page">This is a collection of recipes and remedies collected from elders, adapted through experience, and inspired by visiting hundreds of restaurants and healing centers around the world.</blockquote>
+          <div class="formats">
+            <a href="https://drbobbyprice.com/products/dr-bobbys-healing-recipes-and-remedies" target="_blank" rel="noopener">Print<b>$29.99</b></a>
+            <a href="https://drbobbyprice.com/products/dr-bobbys-healing-recipes-and-remedies-ebook" target="_blank" rel="noopener">eBook<b>$19.99</b></a>
+          </div>
+        </div>
+      </article>
+      <article class="book rv">
+        <div class="cover3d"><a href="https://drbobbyprice.com/products/life-is-my-guru-book" target="_blank" rel="noopener"><img src="assets/img/b-guru.jpg" alt="Life Is My Guru book cover"></a></div>
+        <div>
+          <div class="mono" style="color:var(--turmeric);margin-bottom:12px">Book three</div>
+          <h3>Life Is My Guru</h3>
+          <blockquote data-src="product page">Using the mind of a scientist and the heart of a healer, Dr. Bobby Price provides a practical guide.</blockquote>
+          <div class="formats">
+            <a href="https://drbobbyprice.com/products/life-is-my-guru-book" target="_blank" rel="noopener">Book<b>$23.99</b></a>
+            <a href="https://drbobbyprice.com/products/life-is-my-guru-journal" target="_blank" rel="noopener">Journal<b>$13.99</b></a>
+            <a href="https://drbobbyprice.com/products/life-is-my-guru-bundle-book-journal-use-code-bundle-to-save-15-off" target="_blank" rel="noopener">Book + journal<b>$30.99</b></a>
+          </div>
+        </div>
+      </article>
+      <div class="extras rv">
+        <a class="extra" href="https://drbobbyprice.com/products/dr-bobby-prices-ultimate-ebook-bundle-use-code-bundle-to-save-15-off" target="_blank" rel="noopener"><img src="assets/img/b-ebook-bundle.jpg" alt=""><div><div class="n">The Ultimate eBook Bundle</div><div class="p">$69.99</div></div></a>
+        <a class="extra" href="https://drbobbyprice.com/products/alkaline-vegan-holiday-recipes-ebook" target="_blank" rel="noopener"><img src="assets/img/b-holiday.jpg" alt=""><div><div class="n">Alkaline Vegan Holiday Recipes eBook</div><div class="p">$37.99</div></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOUR ============ -->
+<section class="tour" id="tour">
+  <div class="giant" id="giant" aria-hidden="true">Heal <em>My</em> People <span class="o">Heal My People</span></div>
+  <div class="wrap">
+    <div class="tour-top">
+      <div>
+        <div class="mono eyebrow rv" style="color:var(--turmeric)">Heal My People Tour 2026 / 2027</div>
+        <h2 class="rv d1" style="margin:22px 0 26px;font-size:clamp(40px,4.6vw,72px)">With <em>Stephan Speaks.</em></h2>
+        <p class="intro rv d2" data-src="tour page">“Come laugh, learn, cry, heal, and walk away <em>transformed</em> by the experience.”</p>
+        <span class="src">From the tour page</span>
+      </div>
+      <div class="next rv d2" id="nextCard">
+        <div class="mono" style="color:var(--turmeric)">Next stop</div>
+        <div class="city" id="nextCity">New York</div>
+        <div class="meta" id="nextMeta">Saturday, January 30, 2027 · 2:30 PM EST<br>The Kaye Playhouse at Hunter College, 695 Park Avenue</div>
+        <div class="count" id="count">
+          <div><b id="cD">--</b><span>Days</span></div>
+          <div><b id="cH">--</b><span>Hours</span></div>
+          <div><b id="cM">--</b><span>Minutes</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn btn-gold" href="https://drbobbyprice.com/products/heal-my-people-tour-2026-2027" target="_blank" rel="noopener"><span>General · $47</span></a>
+          <a class="btn btn-ghost" href="https://drbobbyprice.com/products/heal-my-people-tour-2026-2027" target="_blank" rel="noopener"><span>VIP · $97</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="route">
+      <div class="route-hd"><h3 class="rv">The route</h3><span class="mono" style="opacity:.6">8 cities · box office opens an hour before</span></div>
+      <div id="stops"></div>
+    </div>
+
+    <div class="convo">
+      <div class="rv"><i>01</i><b>Health and Healing</b></div>
+      <div class="rv d1"><i>02</i><b>Mindset and Relationships</b></div>
+      <div class="rv d2"><i>03</i><b>Spiritual Guidance and Self Love</b></div>
+      <div class="rv d3"><i>04</i><b>Transforming Trauma and Generational Curses</b></div>
+    </div>
+
+    <div class="tiers">
+      <div class="tier rv">
+        <h4>General <b>$47</b></h4>
+        <ul><li>Middle to back section</li><li>Picture merchandise purchase</li><li>Book signing</li></ul>
+      </div>
+      <div class="tier vip rv d1">
+        <h4>VIP <b>$97</b></h4>
+        <ul><li>Premium seating, front rows</li><li>Meet &amp; greet photo after the show</li><li>VIP Q&amp;A before the show</li><li>Priority Q&amp;A during the show</li></ul>
+      </div>
+      <div class="stagepic rv d2"><img src="assets/img/tour-stage.jpg" alt="Dr. Bobby Price and Stephan Speaks on stage"><span class="mono">From the tour page</span></div>
+    </div>
+
+    <div class="reviews">
+      <figure class="rv">
+        <blockquote>I absolutely loved the Heal My People Tour in Charlotte! Dr. Bobby Price made learning about holistic health feel approachable and inspiring.</blockquote>
+        <figcaption class="mono" style="opacity:.6">Nicole S. · attendee review on the tour page</figcaption>
+      </figure>
+      <figure class="rv d1">
+        <blockquote>Phenomenal experience at the Heal my People Tour. Really enjoyed meeting Dr. Bobby Price and hearing him and Stephen Speaks. Great atmosphere!</blockquote>
+        <figcaption class="mono" style="opacity:.6">Reginald G. · attendee review on the tour page</figcaption>
+      </figure>
+    </div>
+
+    <div class="sponsor rv">
+      <span>Sponsorship packages are available.</span>
+      <a class="mono" href="mailto:info@holisticreengineering.com">info@holisticreengineering.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRIBE ============ -->
+<section class="tribe" id="tribe">
+  <div class="wrap">
+    <div class="rings rv" aria-hidden="true">
+      <i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i>
+      <span class="dot" style="--a:20deg;--r:calc(min(44vw,280px)*.84);--t:40s"></span>
+      <span class="dot" style="--a:150deg;--r:calc(min(44vw,280px)*.68);--t:30s;background:var(--turmeric)"></span>
+      <span class="dot" style="--a:260deg;--r:calc(min(44vw,280px)*.52);--t:24s;background:var(--clay)"></span>
+      <div class="core"><div><b>Tribe</b><div class="mono" style="font-size:11.5px;margin-top:8px;opacity:.75">Healing Community</div></div></div>
+    </div>
+    <div class="txt">
+      <div class="mono eyebrow rv">The Tribe</div>
+      <h2 class="rv d1" style="margin-top:22px">Nobody heals <em>alone.</em></h2>
+      <p class="body rv d2 ph">The Tribe Healing Community is Dr. Price's online home for the people walking this path with him. His own description of the Tribe, what members get and what it costs, goes here.</p>
+      <a class="btn btn-solid rv d3" href="https://tribe-healing-community.mn.co/" target="_blank" rel="noopener"><span>Enter the Tribe</span><span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPEAK ============ -->
+<section class="speak" id="speak">
+  <div class="wrap">
+    <div class="speak-pic rv">
+      <img src="assets/img/portrait-book-seated.jpg" alt="Dr. Bobby Price seated, holding Vegucation Over Medication">
+      <span class="chip mono">Speaker · Author · PharmD</span>
+    </div>
+    <div>
+      <div class="mono eyebrow rv">Book him to speak</div>
+      <h2 class="rv d1" style="margin-top:22px">For the pulpit, the stage <em>&amp; the summit.</em></h2>
+      <p class="topics rv d2" data-src="About page">“International speaker on the topics of: plant-based medicine, holistic healing, and life transformation.”</p>
+      <span class="src rv d2">From his About page</span>
+      <div class="venues rv d3"><span>Churches</span><span>Conferences</span><span>Wellness events</span><span>Community gatherings</span><span>Podcasts</span></div>
+      <form class="book-form rv d3" id="bookForm" novalidate>
+        <label>Your name<input type="text" name="n" autocomplete="name"></label>
+        <label>Church or organization<input type="text" name="o"></label>
+        <label>Event date<input type="text" name="d" placeholder="Month / day / year"></label>
+        <label>City<input type="text" name="c"></label>
+        <label class="full">Tell us about the event<textarea name="m"></textarea></label>
+        <div class="formfoot">
+          <span class="note">Concept · form not connected</span>
+          <a class="btn btn-solid" href="https://drbobbyprice.com/pages/contact" target="_blank" rel="noopener"><span>Contact his team</span><span class="ar">↗</span></a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEDIA ============ -->
+<section class="media" id="media">
+  <div class="wrap">
+    <div class="sechd">
+      <div>
+        <div class="mono eyebrow rv">Watch · Listen</div>
+        <h2 class="rv d1" style="margin-top:22px">On camera, on the <em>mic.</em></h2>
+      </div>
+    </div>
+    <div class="ytrow">
+      <a class="ytc rv" href="https://www.youtube.com/watch?v=f2oWKz5hem0" target="_blank" rel="noopener"><div class="th"><img src="assets/img/yt-f2oWKz5hem0.jpg" alt="Video thumbnail: 7 Herbs in My Medicine Cabinet"><span class="play" aria-hidden="true">▶</span></div><span class="mono show">YouTube · Dr. Bobby Price</span><span class="ttl">7 Herbs in My Medicine Cabinet</span></a>
+      <a class="ytc rv d1" href="https://www.youtube.com/watch?v=4gXwQ9fNbSM" target="_blank" rel="noopener"><div class="th"><img src="assets/img/yt-4gXwQ9fNbSM.jpg" alt="Video thumbnail: From Pills to Plants"><span class="play" aria-hidden="true">▶</span></div><span class="mono show">YouTube · Dr. Bobby Price</span><span class="ttl">From Pills to Plants</span></a>
+      <a class="ytc rv d2" href="https://www.youtube.com/watch?v=tYzPo-2C3cI" target="_blank" rel="noopener"><div class="th"><img src="assets/img/yt-tYzPo-2C3cI.jpg" alt="Video thumbnail: My Journey from Pharmacist to Plant-Based Eater"><span class="play" aria-hidden="true">▶</span></div><span class="mono show">YouTube · Dr. Bobby Price</span><span class="ttl">My Journey from Pharmacist to Plant-Based Eater</span></a>
+      <a class="ytc rv d3" href="https://www.youtube.com/watch?v=2MMje-WwrL0" target="_blank" rel="noopener"><div class="th"><img src="assets/img/yt-2MMje-WwrL0.jpg" alt="Video thumbnail: What I Eat in a Day and WHY"><span class="play" aria-hidden="true">▶</span></div><span class="mono show">YouTube · Dr. Bobby Price</span><span class="ttl">What I Eat in a Day and WHY</span></a>
+    </div>
+    <div class="pods">
+      <a class="pod rv" href="https://veganhub.co/podcasts/brown-vegan/episodes/91-from-drug-dealing-to-herb-healing-with-dr-bobby-price-doctorholistic" target="_blank" rel="noopener">
+        <span class="mono show">Brown Vegan · Ep. 91</span>
+        <span class="ttl">From Drug Dealing To Herb Healing</span>
+        <span class="mono" style="opacity:.55">January 13, 2019</span>
+        <div class="wave"></div>
+      </a>
+      <a class="pod rv d1" href="https://www.dreamsindrive.com/dr-bobby-price/" target="_blank" rel="noopener">
+        <span class="mono show">Dreams in Drive · Ep. 198</span>
+        <span class="ttl">From Pharmacist To Herbalist</span>
+        <span class="mono" style="opacity:.55">Podcast interview</span>
+        <div class="wave"></div>
+      </a>
+      <a class="pod rv d2" href="https://drbobbyprice.com/pages/contact" target="_blank" rel="noopener">
+        <span class="mono show">Your show</span>
+        <span class="ttl">Invite Dr. Price on as a guest</span>
+        <span class="mono" style="opacity:.55">Through his contact page</span>
+        <div class="wave"></div>
+      </a>
+    </div>
+    <div class="socials rv">
+      <a href="https://www.youtube.com/@DrBobbyPrice" target="_blank" rel="noopener"><small>YouTube</small>@DrBobbyPrice</a>
+      <a href="https://www.instagram.com/doctorholistic/" target="_blank" rel="noopener"><small>Instagram</small>@doctorholistic</a>
+      <a href="https://www.facebook.com/drbobbyprice" target="_blank" rel="noopener"><small>Facebook</small>drbobbyprice</a>
+      <a href="https://about.me/drbobbyprice" target="_blank" rel="noopener"><small>About.me</small>drbobbyprice</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="letter" id="letter">
+  <div class="wrap">
+    <div>
+      <div class="mono eyebrow rv" style="color:var(--turmeric-2)">The letter</div>
+      <h2 class="rv d1" style="margin-top:22px">Keepin' up <em>with us.</em></h2>
+      <p class="rv d2" data-src="About page footer">Join our mailing list for sales, discounts, giveaways and more.</p>
+    </div>
+    <form class="signup rv d2" id="signup" novalidate>
+      <input type="email" placeholder="your@email.com" aria-label="Email address">
+      <button type="submit">Join the list →</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><p class="mot">Health is the greatest form of wealth.</p></div>
+      <div><h5>Shop</h5>
+        <a href="https://drbobbyprice.com/collections/all" target="_blank" rel="noopener">All products</a>
+        <a href="https://drbobbyprice.com/products/14-day-herbal-detox" target="_blank" rel="noopener">14-Day Herbal Detox</a>
+        <a href="https://drbobbyprice.com/products/28-day-herbal-detox" target="_blank" rel="noopener">28-Day Herbal Detox</a>
+        <a href="https://drbobbyprice.com/collections/books-and-ebooks" target="_blank" rel="noopener">Books &amp; eBooks</a>
+      </div>
+      <div><h5>Gather</h5>
+        <a href="https://drbobbyprice.com/products/heal-my-people-tour-2026-2027" target="_blank" rel="noopener">Heal My People Tour</a>
+        <a href="https://tribe-healing-community.mn.co/" target="_blank" rel="noopener">Tribe Healing Community</a>
+        <a href="#speak">Book him to speak</a>
+      </div>
+      <div><h5>Help</h5>
+        <a href="https://drbobbyprice.com/pages/about" target="_blank" rel="noopener">About</a>
+        <a href="https://drbobbyprice.com/pages/faqs" target="_blank" rel="noopener">FAQ's</a>
+        <a href="https://drbobbyprice.com/pages/contact" target="_blank" rel="noopener">Contact</a>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Bobby <em>Price</em></div>
+    <div class="legal">
+      <span>© 2026 Dr. Bobby Price - Holistic ReEngineering. All rights reserved.</span>
+      <span class="concept">Design concept prepared for Dr. Bobby Price · not live</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Concept preview · sign-up not connected yet</div>
+
+<script src="assets/js/lenis.min.js"></script>
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/film.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  /* ---- preloader ---- */
+  var pre = document.getElementById('pre');
+  function lift(){ if(!pre||pre.classList.contains('go')) return; pre.classList.add('go'); root.classList.add('ready'); setTimeout(function(){pre.style.display='none'},1200); }
+  window.addEventListener('load', function(){ setTimeout(lift, reduce?0:1500); });
+  setTimeout(lift, 3200); // never block the page
+
+  /* ---- tour route (status by today's date) ---- */
+  var stops = [
+    ['2026-08-08T14:30:00-04:00','Saturday, August 8','Toronto','Hilton Toronto Airport Hotel & Suites, 5875 Airport Rd, Mississauga, Ontario'],
+    ['2026-08-29T14:30:00-05:00','Saturday, August 29','Chicago','Crowne Plaza O’Hare, 5440 N. River Rd, Rosemont, IL'],
+    ['2026-10-03T14:30:00-04:00','Saturday, October 3','Washington, D.C.','DoubleTree by Hilton, 300 Army Navy Dr., Arlington, VA'],
+    ['2026-10-24T14:30:00-05:00','Saturday, October 24','Houston','Houston Marriott Medical Center, 6580 Fannin Street'],
+    ['2026-10-25T14:30:00-05:00','Sunday, October 25','Dallas','Dallas Marriott Downtown, 650 North Pearl St.'],
+    ['2026-11-13T19:00:00-05:00','Friday, November 13','Charlotte','Charlotte Marriott City Center, 100 West Trade St.'],
+    ['2026-11-21T14:30:00-05:00','Saturday, November 21','Atlanta','Courtland Grand Hotel, 165 Courtland Street NE'],
+    ['2027-01-30T14:30:00-05:00','Saturday, January 30, 2027','New York','The Kaye Playhouse at Hunter College, 695 Park Avenue']
+  ];
+  var now = new Date(), host = document.getElementById('stops'), next = null, html = '';
+  stops.forEach(function(s){
+    var t = new Date(s[0]), past = t < now, isNext = !past && !next;
+    if(isNext) next = s;
+    html += '<div class="stop rv'+(past?' past':'')+(isNext?' next-stop':'')+'"><span class="d">'+s[1]+'</span><span class="c">'+s[2]+'</span><span class="v">'+s[3]+'</span><span class="s">'+(past?'Played':(isNext?'Next stop':'Upcoming'))+'</span></div>';
+  });
+  host.innerHTML = html;
+  if(next){
+    document.getElementById('nextCity').textContent = next[2];
+    var target = new Date(next[0]);
+    var pad = function(n){return (n<10?'0':'')+n};
+    var tick = function(){
+      var ms = Math.max(0, target - new Date());
+      document.getElementById('cD').textContent = Math.floor(ms/864e5);
+      document.getElementById('cH').textContent = pad(Math.floor(ms/36e5)%24);
+      document.getElementById('cM').textContent = pad(Math.floor(ms/6e4)%60);
+    };
+    tick(); setInterval(tick, 30000);
+  } else {
+    document.getElementById('count').style.display='none';
+    document.getElementById('nextCity').textContent = 'New dates soon';
+    document.getElementById('nextMeta').textContent = 'The 2026/2027 tour is complete.';
+  }
+
+  /* ---- podcast waveforms ---- */
+  document.querySelectorAll('.wave').forEach(function(w,j){
+    var s=''; for(var i=0;i<46;i++){ var h = 25 + Math.abs(Math.sin(i*0.55+j*2.1)*55) + (i*37%13); s+='<i style="--h:'+Math.min(100,Math.round(h))+'"></i>'; } w.innerHTML=s;
+  });
+
+  /* ---- reveal on visibility ---- */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+
+  /* ---- his real footage: hero loop + garden reel (muted, inline; iOS armed on first touch) ---- */
+  var allVids = [];
+  function playV(v){ try{ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){} }
+  (function(){
+    var hv = document.getElementById('heroVid');
+    if(hv && !reduce){
+      var small = window.matchMedia('(max-width:820px)').matches || (navigator.connection && navigator.connection.saveData);
+      hv.muted = true; hv.src = small ? hv.getAttribute('data-sm') : hv.getAttribute('data-lg'); hv.load();
+      hv.addEventListener('loadeddata', function(){ playV(hv); });
+      hv.addEventListener('playing', function(){ hv.classList.add('on'); });
+      playV(hv); allVids.push(hv);
+    }
+    var tiles = document.querySelectorAll('.bx video');
+    var vio = new IntersectionObserver(function(es){ es.forEach(function(e){
+      var v = e.target;
+      if(e.isIntersecting){
+        v.parentNode.classList.add('in');
+        if(reduce) return;
+        if(!v.getAttribute('src')){ v.muted = true; v.src = v.getAttribute('data-src'); v.load(); v.addEventListener('loadeddata', function(){ if(v._vis) playV(v); }); }
+        v._vis = true; playV(v);
+      } else { v._vis = false; if(!v.paused) v.pause(); }
+    }); }, {rootMargin:'200px 0px 200px 0px', threshold:0.01});
+    tiles.forEach(function(v){ vio.observe(v); allVids.push(v); });
+    function arm(){ allVids.forEach(function(v){ if(v.paused && (v===hv ? true : v._vis)) playV(v); }); window.removeEventListener('touchstart', arm); window.removeEventListener('pointerdown', arm); }
+    window.addEventListener('touchstart', arm, {passive:true}); window.addEventListener('pointerdown', arm, {passive:true});
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden && hv && hv.paused && !reduce) playV(hv); });
+  })();
+
+  /* ---- mobile menu ---- */
+  var burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  burger.addEventListener('click', function(){ var o = sheet.classList.toggle('open'); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o?'hidden':''; });
+  sheet.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ sheet.classList.remove('open'); burger.setAttribute('aria-expanded', false); document.body.style.overflow=''; }); });
+
+  /* ---- concept-only forms ---- */
+  var toast = document.getElementById('toast'), tt;
+  function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){toast.classList.remove('show')}, 2600); }
+  document.getElementById('signup').addEventListener('submit', function(e){ e.preventDefault(); showToast('Concept preview · sign-up not connected yet'); });
+  document.getElementById('bookForm').addEventListener('submit', function(e){ e.preventDefault(); showToast('Concept preview · form not connected yet'); });
+
+  /* ---- book cover tilt ---- */
+  document.querySelectorAll('.cover3d').forEach(function(c){
+    var a = c.querySelector('a');
+    c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(); var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; a.style.transform='rotateY('+(x*18)+'deg) rotateX('+(-y*14)+'deg) translateZ(10px)'; });
+    c.addEventListener('pointerleave', function(){ a.style.transform=''; });
+  });
+
+  /* ---- nav: dark over dark sections, hide on scroll down ---- */
+  var nav = document.getElementById('nav'), lastY = 0;
+  var darkSecs = Array.prototype.slice.call(document.querySelectorAll('.hero,.story,.press,.greel,.lib,.tour,.letter,footer'));
+  function navState(){
+    var y = window.scrollY, probe = 40, dark = false;
+    darkSecs.forEach(function(s){ var r = s.getBoundingClientRect(); if(r.top<=probe && r.bottom>probe) dark = true; });
+    nav.classList.toggle('dark', dark);
+    nav.classList.toggle('scrolled', y > 60);
+    if(!sheet.classList.contains('open')) nav.classList.toggle('hide', y > lastY && y > 400);
+    lastY = y;
+  }
+
+  /* ---- big quote word lighting ---- */
+  var bq = document.getElementById('bq');
+  (function split(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){ var f=document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(function(w){ if(!w) return; if(/^\s+$/.test(w)) f.appendChild(document.createTextNode(w)); else { var sp=document.createElement('span'); sp.className='w'; sp.textContent=w; f.appendChild(sp);} }); node.replaceChild(f,n); }
+      else if(n.nodeType===1) split(n);
+    });
+  })(bq);
+  var words = bq.querySelectorAll('.w');
+
+  /* ---- story film refs ---- */
+  var story = document.querySelector('.story'), chaps = story.querySelectorAll('.chap'), bars = story.querySelectorAll('.progress div');
+  var posters = story.querySelectorAll('.posters img'), reelN = document.getElementById('reelN'), reelT = document.getElementById('reelT');
+  var ROMAN = ['I','II','III','IV','V'], WORD = ['one','two','three','four','five'];
+  var film = window.__film = makeFilm(document.getElementById('filmgl'), reduce);
+  var lastSY = window.scrollY, vel = 0, lastCi = -1;
+  var heroImg = document.getElementById('heroDrift'), giant = document.getElementById('giant'), tour = document.getElementById('tour');
+  var portraitMQ = window.matchMedia('(max-aspect-ratio: 1/1)');
+
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function frame(){
+    var vh = window.innerHeight;
+    /* story: progress across the pinned run */
+    var r = story.getBoundingClientRect(), run = story.offsetHeight - vh;
+    var p = clamp(-r.top / run, 0, 1);
+    var sp = p*4;                                     /* four film scenes across the run */
+    var si = clamp(Math.round(sp - .5), 0, 3);          /* scene showing (poster fallback) */
+    var ci = p < .2 ? 0 : p < .36 ? 1 : p < .5 ? 2 : p < .75 ? 3 : 4;
+    if(ci !== lastCi){
+      chaps.forEach(function(c,i){ c.classList.toggle('on', i===ci); });
+      reelN.textContent = ROMAN[ci]; reelT.textContent = 'Scene '+WORD[ci]+' of five';
+      lastCi = ci;
+    }
+    bars.forEach(function(b,i){ var f = clamp(sp - i, 0, 1); b.querySelector('i').style.width = (f*100)+'%'; b.classList.toggle('on', sp >= i); });
+    posters.forEach(function(im,i){ im.classList.toggle('on', i===si); });
+    var sy = window.scrollY; vel = vel*.85 + (sy - lastSY)*.15; lastSY = sy;
+    if(r.top < vh && r.bottom > 0) film.draw(sp, vel/vh);
+
+    /* hero portrait drift */
+    var hy = clamp(window.scrollY / vh, 0, 1.2);
+    heroImg.style.translate = '0 '+(hy*22)+'%';
+
+    /* tour giant title slides with scroll */
+    var tr = tour.getBoundingClientRect();
+    var tp = clamp((vh - tr.top) / (vh + tr.height*.5), 0, 1);
+    giant.style.transform = 'translateX('+(-tp*45 + 4)+'%)';
+
+    /* quote words light up as they cross the middle of the screen */
+    var qr = bq.getBoundingClientRect();
+    var qp = clamp((vh*.95 - qr.top) / (qr.height + vh*.25), 0, 1);
+    var lit = Math.round(qp * words.length * 1.05);
+    for(var i=0;i<words.length;i++) words[i].style.opacity = i < lit ? 1 : .24;
+
+    navState();
+  }
+
+  if(reduce){
+    words.forEach && words.forEach(function(w){w.style.opacity=1});
+    window.addEventListener('scroll', function(){ navState(); frame(); }, {passive:true});
+    frame();
+    return;
+  }
+
+  /* smooth scroll (Lenis) driving one frame loop */
+  var lenis = null;
+  try{
+    lenis = new Lenis({lerp:.09, smoothWheel:true});
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){ var id=a.getAttribute('href'); if(id.length>1){ var t=document.querySelector(id); if(t){ e.preventDefault(); lenis.scrollTo(t, {offset:0, duration:1.6}); } } }); });
+    if(window.gsap){ gsap.ticker.add(function(t){ lenis.raf(t*1000); frame(); }); gsap.ticker.lagSmoothing(0); }
+    else { (function loop(t){ lenis.raf(t); frame(); requestAnimationFrame(loop); })(0); }
+  }catch(err){
+    window.addEventListener('scroll', frame, {passive:true});
+    (function loop(){ frame(); requestAnimationFrame(loop); })();
+  }
+  frame();
+  window.__shot = function(p){ var r = story.offsetTop + (story.offsetHeight - innerHeight)*p; window.scrollTo(0, r); if(lenis) lenis.scrollTo(r, {immediate:true}); frame(); };
+})();
+</script>
+</body>
+</html>
